@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Neon Breakout - Premium CSS Styling (Synthwave Theme)
+   ========================================================================== */
+
+/* 1. 디자인 토큰 및 변수 선언 */
+:root {
+  --bg-color: #080313;
+  --panel-bg: rgba(20, 10, 35, 0.65);
+  --panel-border: rgba(0, 240, 255, 0.2);
+  --text-primary: #ffffff;
+  --text-muted: #8b80a5;
+  
+  /* 네온 컬러 */
+  --neon-blue: #00f0ff;
+  --neon-pink: #ff007f;
+  --neon-yellow: #ffea00;
+  --neon-green: #39ff14;
+  --neon-red: #ff2a2a;
+  --neon-purple: #9d4edd;
+  
+  /* 폰트 정의 */
+  --font-display: 'Orbitron', sans-serif;
+  --font-ui: 'Rajdhani', sans-serif;
+}
+
+/* 2. 기본 리셋 및 전역 스타일 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 3. 배경 애니메이션 효과 */
+#game-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* 움직이는 사이버 그리드 */
+.grid-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center;
+  transform: perspective(500px) rotateX(45deg);
+  transform-origin: top;
+  animation: grid-scroll 20s linear infinite;
+  z-index: 1;
+}
+
+@keyframes grid-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 1000px;
+  }
+}
+
+/* 둥둥 떠다니는 네온 아우라 오브(Orb) */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#orb-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--neon-pink);
+  top: 10%;
+  left: 15%;
+  animation: float-orb 15s ease-in-out infinite alternate;
+}
+
+#orb-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--neon-blue);
+  bottom: 10%;
+  right: 15%;
+  animation: float-orb 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float-orb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(80px, 50px) scale(1.2);
+  }
+}
+
+/* 4. 메인 컨테이너 레이아웃 */
+#game-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+}
+
+/* 5. 글래스모피즘 HUD */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+#hud {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 800px;
+  padding: 15px 20px;
+  border-bottom: 2px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.hud-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  text-shadow: 0 0 8px currentColor;
+}
+
+/* 생명 하트 아이콘 스타일 */
+#lives-container {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.heart-icon {
+  font-size: 16px;
+  display: inline-block;
+  animation: pulse-heart 1.5s infinite alternate;
+}
+
+@keyframes pulse-heart {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+/* 6. 캔버스 및 오버레이 래퍼 */
+.canvas-wrapper {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(157, 78, 221, 0.15);
+  border: 1px solid rgba(157, 78, 221, 0.3);
+}
+
+#game-canvas {
+  display: block;
+  background-color: rgba(5, 2, 10, 0.9);
+  width: 100%;
+  height: 100%;
+}
+
+/* 7. 게임 상태 오버레이 공통 스타일 */
+.screen-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 3, 19, 0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  padding: 40px;
+}
+
+.screen-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 시작 화면 전용 스타일 */
+.game-title {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 0.95;
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 5px;
+}
+
+.game-subtitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 8px;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+/* 조작 가이드 패널 */
+.instructions {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  margin-bottom: 30px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.instructions h3 {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--neon-blue);
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+  padding-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.instructions p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+/* 일시정지, 게임오버, 클리어 오버레이 */
+.screen-title {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.screen-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+.final-stats {
+  padding: 20px 40px;
+  margin-bottom: 30px;
+  min-width: 280px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.final-stats p {
+  margin: 10px 0;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.final-stats span {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 22px;
+  text-shadow: 0 0 5px currentColor;
+}
+
+.btn-group {
+  display: flex;
+  gap: 15px;
+}
+
+/* 8. 프리미엄 네온 버튼 스타일 */
+.neon-btn {
+  background: transparent;
+  border: 2px solid;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 14px 36px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.neon-btn:hover {
+  transform: translateY(-2px);
+}
+
+.neon-btn:active {
+  transform: translateY(1px);
+}
+
+/* 버튼 테두리별 스타일 및 글로우 효과 */
+.neon-border-blue {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+}
+
+.neon-border-blue:hover {
+  background: var(--neon-blue);
+  color: #000;
+  box-shadow: 0 0 25px var(--neon-blue);
+  text-shadow: none;
+}
+
+.neon-border-yellow {
+  border-color: var(--neon-yellow);
+  color: var(--neon-yellow);
+  text-shadow: 0 0 5px rgba(255, 234, 0, 0.5);
+}
+
+.neon-border-yellow:hover {
+  background: var(--neon-yellow);
+  color: #000;
+  box-shadow: 0 0 25px var(--neon-yellow);
+  text-shadow: none;
+}
+
+.neon-border-red {
+  border-color: var(--neon-red);
+  color: var(--neon-red);
+  text-shadow: 0 0 5px rgba(255, 42, 42, 0.5);
+}
+
+.neon-border-red:hover {
+  background: var(--neon-red);
+  color: #fff;
+  box-shadow: 0 0 25px var(--neon-red);
+  text-shadow: none;
+}
+
+.neon-border-green {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+}
+
+.neon-border-green:hover {
+  background: var(--neon-green);
+  color: #000;
+  box-shadow: 0 0 25px var(--neon-green);
+  text-shadow: none;
+}
+
+/* 9. 푸터 스타일 */
+#controls-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 800px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.footer-btn:hover {
+  color: var(--neon-blue);
+}
+
+.version-tag {
+  letter-spacing: 1px;
+}
+
+/* 10. 공통 네온 텍스트/보더 헬퍼 */
+.neon-text-blue { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+.neon-text-pink { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink); }
+.neon-text-yellow { color: var(--neon-yellow); text-shadow: 0 0 10px var(--neon-yellow); }
+.neon-text-red { color: var(--neon-red); text-shadow: 0 0 10px var(--neon-red); }
+.neon-text-green { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+
+.neon-blue { color: var(--neon-blue); }
+.neon-pink { color: var(--neon-pink); }
+.neon-yellow { color: var(--neon-yellow); }
+.neon-red { color: var(--neon-red); }
+.neon-green { color: var(--neon-green); }
+
+/* 모바일/태블릿 반응형 뷰포트 지원 */
+@media (max-width: 850px) {
+  #game-container, #hud, .canvas-wrapper, #controls-footer {
+    width: 100%;
+    max-width: 95vw;
+  }
+  
+  .canvas-wrapper {
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+  
+  .game-title {
+    font-size: 42px;
+  }
+  
+  .instructions {
+    max-width: 90%;
+  }
+}
