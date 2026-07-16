@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON BREAKOUT - Synthwave Edition</title>
+  <!-- 프리미엄 사이버펑크 폰트 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- 배경 그리드 이펙트 -->
+    <div class="grid-background"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <div id="game-container">
+      <!-- 헤드업 디스플레이 (HUD) -->
+      <div id="hud" class="glass-panel">
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <span id="score-val" class="hud-value neon-blue">000000</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">LEVEL</span>
+          <span id="level-val" class="hud-value neon-pink">1</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">LIVES</span>
+          <div id="lives-container" class="hud-value neon-red">
+            <!-- 하트 아이콘들이 JS에 의해 동적으로 생성됩니다 -->
+          </div>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">HIGH SCORE</span>
+          <span id="high-score-val" class="hud-value neon-yellow">000000</span>
+        </div>
+      </div>
+
+      <!-- 메인 게임 캔버스 -->
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+
+        <!-- 시작 화면 오버레이 -->
+        <div id="start-screen" class="screen-overlay active">
+          <h1 class="game-title neon-text-pink">NEON<br><span class="neon-text-blue">BREAKOUT</span></h1>
+          <p class="game-subtitle">SYNTHWAVE EDITION</p>
+          
+          <div class="instructions glass-panel">
+            <h3>[ 조작 방법 ]</h3>
+            <p>🖱️ 마우스 이동 : 패들 조작</p>
+            <p>⌨️ 좌우 방향키 (← / →) : 패들 조작</p>
+            <p>⌨️ Spacebar : 공 발사 / 레이저 슈터 (아이템 획득 시)</p>
+            <p>⌨️ Esc / P Key : 일시정지</p>
+          </div>
+
+          <button id="start-btn" class="neon-btn neon-border-blue">START MISSION</button>
+        </div>
+
+        <!-- 일시정지 화면 오버레이 -->
+        <div id="pause-screen" class="screen-overlay">
+          <h2 class="screen-title neon-text-yellow">SYSTEM PAUSED</h2>
+          <p class="screen-desc">일시정지 중입니다.</p>
+          <div class="btn-group">
+            <button id="resume-btn" class="neon-btn neon-border-yellow">RESUME</button>
+            <button id="restart-from-pause-btn" class="neon-btn neon-border-red">RESTART</button>
+          </div>
+        </div>
+
+        <!-- 게임 오버 화면 오버레이 -->
+        <div id="gameover-screen" class="screen-overlay">
+          <h2 class="screen-title neon-text-red">MISSION FAILED</h2>
+          <div class="final-stats glass-panel">
+            <p>최종 레벨: <span id="go-level" class="neon-pink">1</span></p>
+            <p>최종 점수: <span id="go-score" class="neon-blue">0</span></p>
+          </div>
+          <button id="retry-btn" class="neon-btn neon-border-red">TRY AGAIN</button>
+        </div>
+
+        <!-- 게임 클리어 (최종 완승) 화면 오버레이 -->
+        <div id="clear-screen" class="screen-overlay">
+          <h2 class="screen-title neon-text-green">MISSION ACCOMPLISHED</h2>
+          <p class="screen-desc">네온 월드를 완벽히 정화했습니다!</p>
+          <div class="final-stats glass-panel">
+            <p>총 획득 점수: <span id="fc-score" class="neon-blue">0</span></p>
+          </div>
+          <button id="play-again-btn" class="neon-btn neon-border-green">PLAY AGAIN</button>
+        </div>
+      </div>
+
+      <!-- 하단 컨트롤 / 사운드 설정 -->
+      <div id="controls-footer">
+        <button id="mute-btn" class="footer-btn">
+          <span id="mute-icon">🔊</span> SOUND ON
+        </button>
+        <span class="version-tag">v1.0.0 // PROTOCOL_NEON</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
